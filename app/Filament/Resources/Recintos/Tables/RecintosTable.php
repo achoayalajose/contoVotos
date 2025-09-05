@@ -18,7 +18,8 @@ class RecintosTable
                     ->searchable(),
                 TextColumn::make('numero')
                     ->searchable(),
-                TextColumn::make('departamento_id')
+                TextColumn::make('departamento.departamento')
+                    ->label('Departamento')
                     ->numeric()
                     ->sortable(),
                 TextColumn::make('created_at')
