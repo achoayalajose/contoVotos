@@ -2,10 +2,12 @@
 
 namespace App\Filament\Resources\Recintos\Tables;
 
+use App\Models\Departamento;
 use Filament\Actions\BulkActionGroup;
 use Filament\Actions\DeleteBulkAction;
 use Filament\Actions\EditAction;
 use Filament\Tables\Columns\TextColumn;
+use Filament\Tables\Filters\SelectFilter;
 use Filament\Tables\Table;
 
 class RecintosTable
@@ -32,7 +34,10 @@ class RecintosTable
                     ->toggleable(isToggledHiddenByDefault: true),
             ])
             ->filters([
-                //
+              SelectFilter::make('departamento_id')
+                ->label('Departamento')
+                ->options(Departamento::pluck('departamento', 'id'))
+                ->searchable(),
             ])
             ->recordActions([
                 EditAction::make(),
