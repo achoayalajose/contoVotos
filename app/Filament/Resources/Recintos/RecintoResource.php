@@ -18,7 +18,7 @@ class RecintoResource extends Resource
 {
     protected static ?string $model = Recinto::class;
 
-    protected static string|BackedEnum|null $navigationIcon = Heroicon::OutlinedRectangleStack;
+    protected static string|BackedEnum|null $navigationIcon = Heroicon::BuildingLibrary;
 
     protected static ?string $recordTitleAttribute = 'nombre';
 

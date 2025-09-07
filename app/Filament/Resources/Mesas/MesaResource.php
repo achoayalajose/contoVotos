@@ -18,7 +18,7 @@ class MesaResource extends Resource
 {
     protected static ?string $model = Mesa::class;
 
-    protected static string|BackedEnum|null $navigationIcon = Heroicon::OutlinedRectangleStack;
+    protected static string|BackedEnum|null $navigationIcon = Heroicon::ArchiveBox;
 
     protected static ?string $recordTitleAttribute = 'numero';
 
