@@ -50,6 +50,10 @@ class User extends Authenticatable
       return $this->belongsToMany(Role::class, 'role_user', 'user_id', 'role_id');
     }
 
+    public function recintoAsignados(){
+      return $this->hasMany(RecintoAsignado::class, 'responsable_id');
+    }
+
     public function hasRole($roleName){
       return $this->roles()->where('rol', $roleName)->exists();
     }
@@ -59,4 +63,5 @@ class User extends Authenticatable
         ->whereHas('permissions', fn($q) => $q->where('permission', $permissionName))
         ->exists();
     }
+
 }
