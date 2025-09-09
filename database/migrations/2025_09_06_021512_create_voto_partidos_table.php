@@ -11,16 +11,18 @@ return new class extends Migration
      */
     public function up(): void
     {
+      if (!Schema::hasTable('voto_partidos')) {
         Schema::create('voto_partidos', function (Blueprint $table) {
-            $table->id();
-            $table->unsignedBigInteger('acta_id');
-            $table->unsignedBigInteger('partido_id');
-            $table->integer('votos');
-            $table->timestamps();
+          $table->id();
+          $table->unsignedBigInteger('acta_id');
+          $table->unsignedBigInteger('partido_id');
+          $table->integer('votos');
+          $table->timestamps();
 
-            $table->foreign('acta_id')->references('id')->on('actas')->onDelete('cascade');
-            $table->foreign('partido_id')->references('id')->on('candidatos')->onDelete('cascade');
+          $table->foreign('acta_id')->references('id')->on('actas')->onDelete('cascade');
+          $table->foreign('partido_id')->references('id')->on('candidatos')->onDelete('cascade');
         });
+      }
     }
 
     /**
