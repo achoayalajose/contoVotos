@@ -15,7 +15,8 @@ class RecintoAsignadosTable
     {
         return $table
             ->columns([
-                TextColumn::make('responsable_id')
+                TextColumn::make('responsable.name')
+                    ->label('Responsable')
                     ->numeric()
                     ->sortable(),
                 TextColumn::make('recinto.nombre')

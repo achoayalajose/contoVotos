@@ -13,8 +13,8 @@ class ActaPolicy
      */
     public function viewAny(User $user): bool
     {
-//        return $user->hasRole('admin');
-        return true;
+        return $user->hasRole('admin') || $user->hasRole('tecnico');
+//        return true;
     }
 
     /**
@@ -22,7 +22,8 @@ class ActaPolicy
      */
     public function view(User $user, Acta $acta): bool
     {
-        return true;
+      return $user->hasRole('admin');
+//        return true;
     }
 
     /**
@@ -30,7 +31,7 @@ class ActaPolicy
      */
     public function create(User $user): bool
     {
-        return true;
+      return $user->hasRole('admin') || $user->hasRole('tecnico');
     }
 
     /**
@@ -38,7 +39,7 @@ class ActaPolicy
      */
     public function update(User $user, Acta $acta): bool
     {
-        return true;
+      return $user->hasRole('admin') || $user->hasRole('tecnico');
     }
 
     /**
@@ -46,7 +47,7 @@ class ActaPolicy
      */
     public function delete(User $user, Acta $acta): bool
     {
-        return true;
+      return $user->hasRole('admin');
     }
 
     /**
@@ -54,7 +55,7 @@ class ActaPolicy
      */
     public function restore(User $user, Acta $acta): bool
     {
-        return true;
+        return false;
     }
 
     /**
@@ -62,6 +63,6 @@ class ActaPolicy
      */
     public function forceDelete(User $user, Acta $acta): bool
     {
-        return true;
+        return false;
     }
 }
