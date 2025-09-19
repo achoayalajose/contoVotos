@@ -18,7 +18,7 @@ class ListActas extends ListRecords
         ->where('mesa_id', $recintoAsignado->mesa_id)
         ->first();
       if($actaCompletada){
-        $this->redirect(ActaResource::getUrl('edit', $actaCompletada->id));
+        $this->redirect(ActaResource::getUrl('edit', ['record'=>$actaCompletada->id]));
       }else{
         $this->redirect(ActaResource::getUrl('create'));
       }

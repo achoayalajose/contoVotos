@@ -28,3 +28,4 @@ class Acta extends Model
     return $this->hasMany(VotoPartido::class);
   }
 }
+

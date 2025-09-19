@@ -45,6 +45,4 @@ class ActaResource extends Resource
             'edit' => EditActa::route('/{record}/edit'),
         ];
     }
-
-
 }
